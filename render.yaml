@@ -1,7 +1,17 @@
 services:
   - type: web
-    name: tropadrop
-    runtime: static
+    name: tropadrop-api
+    runtime: node
     branch: main
-    buildCommand: "true"
-    staticPublishPath: .
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: CLOUDINARY_CLOUD_NAME
+        value: wqchithj
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: ALLOWED_ORIGIN
+        value: https://upload-irqv.onrender.com
