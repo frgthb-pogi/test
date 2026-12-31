@@ -1,6 +1,10 @@
 const SETTINGS_KEY = "tropadrop-settings";
 const LIBRARY_KEY = "tropadrop-library";
 const MAX_DELIVERY_DIMENSION = 1920;
+const DEFAULT_SETTINGS = {
+  cloudName: "wqchithj",
+  uploadPreset: "tropadrop_videos",
+};
 
 const settingsForm = document.querySelector("#settings-form");
 const cloudNameInput = document.querySelector("#cloud-name");
@@ -67,11 +71,14 @@ dropZone.addEventListener("drop", (event) => {
 function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-    if (!saved) return null;
+    if (!saved) return { ...DEFAULT_SETTINGS };
     if (typeof saved.cloudName !== "string" || typeof saved.uploadPreset !== "string") {
       throw new Error("Invalid saved settings");
     }
-    return saved;
+    return {
+      cloudName: saved.cloudName.trim() || DEFAULT_SETTINGS.cloudName,
+      uploadPreset: saved.uploadPreset.trim() || DEFAULT_SETTINGS.uploadPreset,
+    };
   } catch (error) {
     showMessage(`Hindi mabasa ang naka-save na setup: ${error.message}`, true);
     return null;
