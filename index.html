@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fil">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c111b">
+    <title>TropaDrop — video sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TropaDrop home">
+          <span class="brand-mark" aria-hidden="true">td</span>
+          <span>Tropa<span class="brand-light">Drop</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Private tropa sharing</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span></span> VIDEO DROP, WALANG ABALA</div>
+          <h1>Send the clip.<br><span>Keep the quality.</span></h1>
+          <p>Upload mo rito, tapos share ang download link sa tropa. Walang account silang kailangan.</p>
+        </section>
+
+        <section class="setup-card" aria-labelledby="setup-heading">
+          <div class="section-heading setup-heading">
+            <div>
+              <span class="step-label">ONE-TIME SETUP</span>
+              <h2 id="setup-heading">Ikonekta ang libreng storage</h2>
+            </div>
+            <span class="free-badge">FREE TIER</span>
+          </div>
+          <p class="setup-copy">Gumamit ng Cloudinary account para ma-store ang videos. Makikita lang sa browser na ito ang settings mo.</p>
+          <form id="settings-form" class="settings-form">
+            <label>
+              <span>Cloud name</span>
+              <input id="cloud-name" name="cloudName" autocomplete="off" placeholder="hal. tropadrop" required>
+            </label>
+            <label>
+              <span>Unsigned upload preset</span>
+              <input id="upload-preset" name="uploadPreset" autocomplete="off" placeholder="hal. tropa_videos" required>
+            </label>
+            <button class="button button-small" type="submit">I-save ang setup <span aria-hidden="true">→</span></button>
+          </form>
+          <details class="setup-help">
+            <summary>Paano kunin ang mga ito?</summary>
+            <ol>
+              <li>Gumawa ng libreng account sa <a href="https://cloudinary.com/users/register_free" target="_blank" rel="noreferrer">Cloudinary</a>.</li>
+              <li>Sa dashboard, kopyahin ang <strong>Cloud name</strong>.</li>
+              <li>Pumunta sa <strong>Settings → Upload → Upload presets</strong>, gumawa ng preset na naka-<strong>Unsigned</strong>, at payagan lang ang video formats.</li>
+              <li>Kopyahin dito ang preset name. Huwag ilagay ang API secret sa website.</li>
+            </ol>
+            <p class="setup-warning">Public unsigned uploads puwedeng abusuhin. Limitahan ang file types/size sa preset at huwag mag-share ng sensitibong videos—ang may link ay makakapanood/makadownload.</p>
+          </details>
+        </section>
+
+        <section class="upload-card" aria-labelledby="upload-heading">
+          <div class="section-heading">
+            <div>
+              <span class="step-label">01 / UPLOAD</span>
+              <h2 id="upload-heading">Ihulog na ang video</h2>
+            </div>
+            <span class="format-note">MP4, MOV, at iba pang video</span>
+          </div>
+          <label id="drop-zone" class="drop-zone" for="video-files">
+            <input id="video-files" type="file" accept="video/*" multiple>
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="drop-title">I-drop ang video dito</span>
+            <span class="drop-subtitle">o <span>pumili mula sa files</span></span>
+          </label>
+          <p class="quality-note"><span aria-hidden="true">✳</span> HD source? Gagawa ng optimized download hanggang 1080p. Hindi nito ia-upscale ang low-resolution video.</p>
+          <div id="upload-queue" class="upload-queue" aria-live="polite"></div>
+          <p id="message" class="message" role="status" hidden></p>
+        </section>
+
+        <section class="library-section" aria-labelledby="library-heading">
+          <div class="section-heading library-heading">
+            <div>
+              <span class="step-label">02 / SHARE</span>
+              <h2 id="library-heading">Mga na-upload</h2>
+            </div>
+            <span id="video-count" class="video-count">0 videos</span>
+          </div>
+          <div id="video-library" class="video-library">
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">↗</span>
+              <p>Wala pang videos dito.<br><span>Pagkatapos mag-upload, nandito ang share link.</span></p>
+            </div>
+          </div>
+          <p class="library-footnote">Naka-save lang ang listahang ito sa browser na ito. Kopyahin at itabi ang link para ma-share o mabuksan ulit sa ibang device.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Made para sa tropa, hindi para sa public feed.</span>
+        <span>Storage at bandwidth limits apply sa free plan.</span>
+      </footer>
+    </div>
+  </body>
+</html>
