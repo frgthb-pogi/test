@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tropadrop
+    runtime: static
+    branch: main
+    buildCommand: "true"
+    staticPublishPath: .
